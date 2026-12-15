@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart Form Filler</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header><span class="badge">S</span><div><h1>Smart Form Filler</h1><p>Your details, one click away.</p></div></header>
+  <main>
+    <p class="notice">Your details are saved in this browser. Check the website before filling its form.</p>
+    <form id="profile">
+      <details open><summary>GPT content generator</summary>
+        <p class="hint">Your brief and language will be sent to OpenAI. Review the generated text before filling. Keep this popup open during generation.</p>
+        <label>Business / website brief<textarea id="brief" rows="3" placeholder="Business, services, audience, and facts to include"></textarea></label>
+        <label>Language<input id="language" value="English"></label>
+        <label>Local backend token<input id="backend-token" type="password" autocomplete="off"></label>
+        <button type="button" id="generate">Generate with GPT</button>
+        <p id="gpt-status" role="status" aria-live="polite"></p>
+      </details>
+      <details open class="register-section"><summary>Register</summary>
+        <p class="hint">Fill registration details with either Fill button. Passwords are saved in this browser, without vault encryption. Use only on trusted websites.</p>
+        <label>Username<input name="username" autocomplete="username"></label>
+        <label>Email<input name="email" type="email" autocomplete="email"></label>
+        <label>Password<input name="password" type="password" autocomplete="new-password"></label>
+        <label>Verify password<input name="confirm-password" type="password" autocomplete="new-password" placeholder="Uses Password when left blank"></label>
+        <p class="hint">CAPTCHA / Your Answer: complete manually on the website. Review the form and click Create user yourself.</p>
+      </details>
+      <label>Website URL<input name="url" type="url" placeholder="https://example.com"></label>
+      <label>Website title<input name="website-title"></label>
+      <label>Tags / Keywords<input name="tags" placeholder="health, fitness, energy"></label>
+      <label>Category<input name="category" placeholder="Internet"></label>
+      <label>Location<input name="location" placeholder="Delhi"></label>
+      <label>Website description / Post<textarea name="description" rows="3"></textarea></label>
+      <label>Comment<textarea name="comment" rows="3"></textarea></label>
+      <label>Full name<input name="name" autocomplete="name" placeholder="Or use First name and Last name below"></label>
+      <div class="grid">
+        <label>First name<input name="given-name" autocomplete="given-name"></label>
+        <label>Last name<input name="family-name" autocomplete="family-name"></label>
+      </div>
+      <label>Phone<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Company<input name="organization" autocomplete="organization"></label>
+      <label>Address<input name="address-line1" autocomplete="address-line1"></label>
+      <label>Address line 2<input name="address-line2" autocomplete="address-line2"></label>
+      <div class="grid">
+        <label>City<input name="address-level2" autocomplete="address-level2"></label>
+        <label>State<input name="address-level1" autocomplete="address-level1"></label>
+        <label>PIN / ZIP<input name="postal-code" autocomplete="postal-code"></label>
+        <label>Country<input name="country-name" placeholder="India" autocomplete="country-name"></label>
+      </div>
+      <details><summary>Extra fields</summary><p class="hint">Enter one field name = value per line. Example: College = Delhi University</p><textarea id="extras" rows="4" placeholder="College = Delhi University"></textarea></details>
+      <label class="check"><input id="overwrite" type="checkbox"> Replace existing field values</label>
+      <div class="actions"><button type="submit" class="secondary">Save details</button><button type="button" id="fill">Save & fill this tab</button></div>
+      <p><button type="button" id="fill-all">Save & fill all open tabs</button></p>
+      <p class="hint">Use these saved details in all website tabs in the current window. Chrome will ask for website access the first time.</p>
+      <button type="button" id="clear" class="clear">Delete saved details</button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="batch-status" role="status" aria-live="polite"></div>
+    <footer>CAPTCHA, OTPs, card details, and consent checkboxes are skipped. Forms are never submitted automatically.<p>build by Abhishek</p></footer>
+  </main><script src="popup.js"></script>
+</body></html>
